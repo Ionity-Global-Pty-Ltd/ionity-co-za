@@ -16,33 +16,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', {
-        'ad_storage': 'denied',
-        'ad_user_data': 'denied',
-        'ad_personalization': 'denied',
-        'analytics_storage': 'denied',
-        'wait_for_update': 500
-      });
-      const GTM_ID = 'GTM-XXXXXX';
-      function loadGTM() {
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer', GTM_ID);
-      }
       try {
         var _ip = JSON.parse(localStorage.getItem('ionity_cookie_prefs') || 'null');
-        if (_ip) {
+        if (_ip && typeof gtag === 'function') {
           gtag('consent', 'update', {
             'ad_storage': _ip.marketing ? 'granted' : 'denied',
             'ad_user_data': _ip.marketing ? 'granted' : 'denied',
             'ad_personalization': _ip.marketing ? 'granted' : 'denied',
             'analytics_storage': _ip.analytics ? 'granted' : 'denied'
           });
-        } else if (localStorage.getItem('ionity_cookie_consent') === 'granted') {
+        } else if (localStorage.getItem('ionity_cookie_consent') === 'granted' && typeof gtag === 'function') {
           gtag('consent', 'update', {
             'ad_storage': 'granted', 'ad_user_data': 'granted',
             'ad_personalization': 'granted', 'analytics_storage': 'granted'
@@ -50,7 +33,7 @@
         }
       } catch (e) {}
     </script>
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#020204">
     <meta name="format-detection" content="telephone=yes">
 
     <title>Ionity Subscriptions | AEDI Tier Plans — Edge, Cloud & Hybrid</title>
@@ -61,6 +44,50 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="icon" type="image/png" href="assets/images/ionity-logo-edited.png">
     <link rel="manifest" href="manifest.json">
+
+    <!-- Canonical & author relations -->
+    <link rel="canonical" href="https://www.ionity.today/subscriptions.html">
+    <link rel="author" href="https://gravatar.com/antwerpdesigns">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ionity.today/subscriptions.html">
+    <meta property="og:site_name" content="Ionity">
+    <meta property="og:locale" content="en_ZA">
+    <meta property="og:title" content="AEDI Subscription Plans — Edge, Cloud &amp; Hybrid | Ionity">
+    <meta property="og:description" content="Three-tier subscription model for the Ionity AEDI platform: Edge ($92/mo), Full Cloud ($350/mo), and Hybrid ($450/mo). Scalable IoT, edge AI, and cloud intelligence for industrial organisations.">
+    <meta property="og:image" content="https://www.ionity.today/assets/images/ionity-logo-edited.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ionity AEDI — Edge AI &amp; IoT Platform">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AEDI Subscription Plans — Edge, Cloud &amp; Hybrid | Ionity">
+    <meta name="twitter:description" content="Edge ($92/mo), Full Cloud ($350/mo), Hybrid ($450/mo) — scalable IoT and edge-AI plans for industrial operations.">
+    <meta name="twitter:image" content="https://www.ionity.today/assets/images/ionity-logo-edited.png">
+
+    <!-- Geo / Regional SEO -->
+    <meta name="geo.region" content="ZA-GP">
+    <meta name="geo.placename" content="Centurion, Gauteng, South Africa">
+    <meta name="geo.position" content="-25.8553;28.1881">
+    <meta name="ICBM" content="-25.8553, 28.1881">
+
+    <!-- Dublin Core relations -->
+    <meta name="DC.title" content="AEDI Subscription Plans — Ionity">
+    <meta name="DC.subject" content="IoT subscriptions, edge AI, industrial automation, cloud intelligence">
+    <meta name="DC.description" content="Flexible, scalable AEDI tier plans — Edge, Full Cloud, and Hybrid — for industrial IoT and AI operations.">
+    <meta name="DC.publisher" content="Ionity (Pty) Ltd">
+    <meta name="DC.creator" content="Johan Wilhelm van Antwerp">
+    <meta name="DC.language" content="en">
+    <meta name="DC.coverage" content="Global; primary market South Africa">
+    <meta name="DC.rights" content="CC BY-NC-SA 4.0">
+    <meta name="DC.type" content="Service">
+    <meta name="DC.format" content="text/html">
+    <meta name="DC.identifier" content="https://www.ionity.today/subscriptions.html">
+    <meta name="DC.relation" content="https://www.ionity.co.za">
+    <meta name="DC.relation" content="https://gravatar.com/antwerpdesigns">
+
     <link rel="stylesheet" href="assets/css/style.css">
 
     <style>
@@ -123,17 +150,6 @@
             text-transform: uppercase;
             letter-spacing: 0.1rem;
             opacity: 0.9;
-        }
-
-        /* ===== SCANLINES ===== */
-        .scanlines {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
-            background-size: 100% 4px;
-            pointer-events: none;
-            z-index: 99;
-            opacity: 0.3;
         }
 
         /* ===== ANIMATIONS ===== */
@@ -586,6 +602,247 @@
     <!-- IONITY ENHANCE LAYER -->
     <link rel="stylesheet" href="assets/css/enhance.css">
     <script src="assets/js/enhance.js" defer></script>
+
+    <!-- ═══════════════════════════════════════════════════
+         STRUCTURED DATA — SEO · AEO · Rich Results
+         ═══════════════════════════════════════════════════ -->
+
+    <!-- 1. Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://www.ionity.today/#organization",
+      "name": "Ionity (Pty) Ltd",
+      "legalName": "Ionity (Pty) Ltd",
+      "url": "https://www.ionity.today",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.ionity.today/assets/images/ionity-logo-edited.png",
+        "width": 200,
+        "height": 60
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+27-64-699-9877",
+        "email": "ai@ionity.today",
+        "contactType": "customer service",
+        "availableLanguage": "English"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Centurion",
+        "addressRegion": "Gauteng",
+        "postalCode": "0157",
+        "addressCountry": "ZA"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Johan Wilhelm van Antwerp",
+        "url": "https://gravatar.com/antwerpdesigns"
+      },
+      "sameAs": [
+        "https://www.ionity.co.za",
+        "https://gravatar.com/antwerpdesigns"
+      ]
+    }
+    </script>
+
+    <!-- 2. WebPage + BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://www.ionity.today/subscriptions.html",
+      "url": "https://www.ionity.today/subscriptions.html",
+      "name": "AEDI Subscription Plans — Edge, Cloud & Hybrid Tiers | Ionity",
+      "description": "Explore Ionity's AEDI subscription tiers — Edge ($92/mo), Full Cloud ($350/mo), and Hybrid ($450/mo) plans designed for industrial IoT, edge AI, and cloud-connected operations.",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://www.ionity.today/" },
+      "about": { "@id": "https://www.ionity.today/#organization" },
+      "dateModified": "2026-06-29",
+      "author": {
+        "@type": "Person",
+        "name": "Johan Wilhelm van Antwerp",
+        "url": "https://gravatar.com/antwerpdesigns"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ionity", "item": "https://www.ionity.today" },
+          { "@type": "ListItem", "position": 2, "name": "Subscriptions", "item": "https://www.ionity.today/subscriptions.html" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".hero-desc", ".tier-desc", ".gen-ai-content p"]
+      }
+    }
+    </script>
+
+    <!-- 3. ItemList: AEDI Tier Products with Pricing -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "AEDI Subscription Tiers by Ionity",
+      "description": "Three-tier subscription model for the Ionity AEDI edge-AI and IoT platform",
+      "url": "https://www.ionity.today/subscriptions.html",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "@id": "https://www.ionity.today/subscriptions.html#edge-tier",
+            "name": "AEDI Edge Tier",
+            "description": "Isolated edge intelligence. Local processing with no cloud data uploads beyond agreed requirements. Ideal for air-gapped, high-security, or bandwidth-constrained industrial environments.",
+            "brand": { "@type": "Brand", "name": "Ionity AEDI" },
+            "category": "IoT / Edge AI Subscription",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "92.00",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.ionity.today/contact.html?subject=AEDI%20EDGE%20TIER",
+              "seller": { "@id": "https://www.ionity.today/#organization" },
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "priceCurrency": "USD",
+                "price": "92.00",
+                "unitText": "MON",
+                "billingDuration": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "@id": "https://www.ionity.today/subscriptions.html#full-cloud",
+            "name": "AEDI Full Cloud",
+            "description": "Full bidirectional data flow with unlimited global cloud storage, real-time sync, AI model management, and priority SLA support. The complete connected intelligence experience.",
+            "brand": { "@type": "Brand", "name": "Ionity AEDI" },
+            "category": "IoT / Cloud AI Subscription",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "350.00",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.ionity.today/contact.html?subject=AEDI%20Full%20Cloud",
+              "seller": { "@id": "https://www.ionity.today/#organization" },
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "priceCurrency": "USD",
+                "price": "350.00",
+                "unitText": "MON",
+                "billingDuration": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "@id": "https://www.ionity.today/subscriptions.html#hybrid-tier",
+            "name": "AEDI Hybrid Tier",
+            "description": "The complete architecture: cloud-to-edge and edge-to-cloud continuity, granular data category lockdown, digital twin synchronisation, multi-region failover, custom EULA, and dedicated account management.",
+            "brand": { "@type": "Brand", "name": "Ionity AEDI" },
+            "category": "IoT / Hybrid AI Subscription",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "450.00",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.ionity.today/contact.html?subject=AEDI%20Hybrid%20Tier",
+              "seller": { "@id": "https://www.ionity.today/#organization" },
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "priceCurrency": "USD",
+                "price": "450.00",
+                "unitText": "MON",
+                "billingDuration": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" }
+              }
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- 4. FAQPage — Answer Engine Optimisation (AEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does the Ionity AEDI Edge Tier cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The AEDI Edge Tier starts from $92 per month, billed annually. It delivers isolated edge intelligence with local processing, OTA firmware updates, encrypted firmware channels, and zero-trust local authentication — no cloud data uploads beyond agreed requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is included in the AEDI Full Cloud subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The AEDI Full Cloud plan starts from $350 per month (billed annually). It includes unlimited bi-directional data transfer, global cloud storage and analytics, real-time cross-device synchronisation, AI model management and hosting, advanced threat detection, and priority support with an SLA guarantee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the AEDI Hybrid Tier offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The AEDI Hybrid Tier starts from $450 per month (billed annually). It combines cloud-to-edge and edge-to-cloud continuity, granular data category lockdown controls, digital twin synchronisation, multi-region failover and redundancy, a custom EULA and data governance policy, and a dedicated account manager with SLA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Ionity AEDI plan is best for air-gapped or high-security environments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The AEDI Edge Tier is specifically designed for air-gapped, high-security, or bandwidth-constrained environments. All processing runs locally without uploading operational data to the cloud — making it the right choice for industrial facilities with strict data-isolation requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Ionity AEDI run on both edge hardware and cloud simultaneously?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The AEDI Hybrid Tier allows organisations to operate securely across local edge infrastructure and international cloud infrastructure simultaneously, with granular control over which data categories are shared between layers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the AEDI platform by Ionity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AEDI (Automated Ecosystems Designs Intelligence) is Ionity's native-AI platform for industrial IoT, edge AI, data acquisition (DAQ), predictive maintenance (PdM), and cloud-managed systems. It is available in three subscription tiers — Edge, Full Cloud, and Hybrid — and is governed by Ionity's Policy AED 986 and License AED 900."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Ionity based and which regions do they serve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ionity (Pty) Ltd is headquartered in Centurion, Gauteng, South Africa (postal code 0157). The AEDI platform serves organisations globally, with local support and solutions available via ionity.co.za for the South African market."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 <body class="deck-layout">
     <canvas id="canvas-bg"></canvas>
@@ -653,7 +910,6 @@
                     Flexible, scalable tier plans engineered for every stage of your organisation's digital journey.
                     From isolated edge deployments to full global cloud continuity — choose the architecture that fits your operations and grows with them.
                 </p>
-                <div id="audio-hint">Subscription Intelligence Active</div>
             </div>
         </section>
 
@@ -797,7 +1053,7 @@
     <div class="ion-net__grid">
       <a class="ion-net__card" href="https://www.ionity.today" target="_blank" rel="noopener"><span class="d">ionity.today</span><span class="s">Global · Native-AI Ecosystems &amp; Edge Intelligence</span><span class="go">Visit</span></a>
       <a class="ion-net__card is-primary" href="https://www.ionity.co.za" target="_blank" rel="noopener"><span class="d">ionity.co.za</span><span class="s">Ionity South Africa · Local Solutions &amp; Support</span><span class="go">Visit</span></a>
-      <a class="ion-net__card" href="https://www.ionity.world" target="_blank" rel="noopener"><span class="d">ionity.world</span><span class="s">Global Portal · Group &amp; Partner Network</span><span class="go">Visit</span></a>
+      <a class="ion-net__card" href="https://gravatar.com/antwerpdesigns" target="_blank" rel="me noopener"><span class="d">AntwerpDesigns</span><span class="s">Ionity Founder · Design Studio &amp; Creator Profile</span><span class="go">Visit</span></a>
     </div>
     <div class="ion-trust" aria-label="Compliance and standards">
       <span>POPIA &amp; GDPR Aligned</span><span>WCAG-Minded Accessibility</span><span>CC BY-NC-SA 4.0</span><span>Made with AEDI®</span><span>Policy AED 986</span>
@@ -864,7 +1120,7 @@
                 <div>
                     <a href="tel:+27646999877">+27 646 999 877</a> &nbsp;|&nbsp;
                     <a href="mailto:ai@ionity.today">ai@ionity.today</a> &nbsp;|&nbsp;
-                    <a href="https://www.ionity.world" target="_blank" rel="noopener noreferrer">www.ionity.world</a>
+                    <a href="https://gravatar.com/antwerpdesigns" target="_blank" rel="me noopener noreferrer">gravatar.com/antwerpdesigns</a>
                 </div>
                 <div style="margin-top: 0.75rem;">
                     <a href="https://antwerpdesignsionity.github.io/Metadata" target="_blank"
