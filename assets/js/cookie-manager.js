@@ -97,10 +97,25 @@ class CookieManager {
     savePreferences() {
         this.setCookie(this.cookieName, JSON.stringify(this.preferences), this.cookieExpiry);
         try {
-            localStorage.setItem(this.cookieName, 'granted'); // Set exact value for HTML trackers
+            // Granular preferences are the source of truth for the per-page consent gate.
             localStorage.setItem('ionity_cookie_prefs', JSON.stringify(this.preferences));
+            // Legacy flag is 'granted' ONLY when the user actually allowed a
+            // non-essential category — never on "Necessary only".
+            localStorage.setItem(this.cookieName,
+                (this.preferences.analytics || this.preferences.marketing) ? 'granted' : 'denied');
         } catch(e) {}
         this.consentGiven = true;
+
+        // Reflect the exact choice into Google Consent Mode v2 immediately,
+        // per-category, with no page reload required.
+        if (typeof gtag === 'function') {
+            gtag('consent', 'update', {
+                'ad_storage':        this.preferences.marketing ? 'granted' : 'denied',
+                'ad_user_data':      this.preferences.marketing ? 'granted' : 'denied',
+                'ad_personalization':this.preferences.marketing ? 'granted' : 'denied',
+                'analytics_storage': this.preferences.analytics ? 'granted' : 'denied'
+            });
+        }
     }
 
     applyPreferences() {

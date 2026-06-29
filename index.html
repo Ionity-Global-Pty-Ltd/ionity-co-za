@@ -47,15 +47,22 @@
         })(window,document,'script','dataLayer', GTM_ID);
       }
 
-      if (localStorage.getItem('ionity_cookie_consent') === 'granted') {
-        gtag('consent', 'update', {
-          'ad_storage': 'granted',
-          'ad_user_data': 'granted',
-          'ad_personalization': 'granted',
-          'analytics_storage': 'granted'
-        });
-        loadGTM();
-      }
+      try {
+        var _ip = JSON.parse(localStorage.getItem('ionity_cookie_prefs') || 'null');
+        if (_ip) {
+          gtag('consent', 'update', {
+            'ad_storage': _ip.marketing ? 'granted' : 'denied',
+            'ad_user_data': _ip.marketing ? 'granted' : 'denied',
+            'ad_personalization': _ip.marketing ? 'granted' : 'denied',
+            'analytics_storage': _ip.analytics ? 'granted' : 'denied'
+          });
+        } else if (localStorage.getItem('ionity_cookie_consent') === 'granted') {
+          gtag('consent', 'update', {
+            'ad_storage': 'granted', 'ad_user_data': 'granted',
+            'ad_personalization': 'granted', 'analytics_storage': 'granted'
+          });
+        }
+      } catch (e) {}
     </script>
     <!-- End Google Tag Manager -->
     
@@ -810,7 +817,7 @@
             pointer-events: none; /* Allow interaction with content */
         }
 
-        /* UI Layer � Split Layout */
+        /* UI Layer — Split Layout */
         #ui-layer {
             position: absolute;
             top: 0;
@@ -824,7 +831,7 @@
             transition: opacity 1s ease-in-out;
         }
 
-        /* Left Panel � Access System + Node Backdrop */
+        /* Left Panel — Access System + Node Backdrop */
         .split-left {
             flex: 1;
             display: flex;
@@ -836,7 +843,7 @@
             background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(0, 0, 0, 0.45) 110%);
         }
 
-        /* Right Panel � Navigation Arrows */
+        /* Right Panel — Navigation Arrows */
         .split-right {
             flex: 1;
             display: flex;
@@ -1475,11 +1482,12 @@
             }
         }
     </style>
+    <!-- IONITY ENHANCE LAYER -->
+    <link rel="stylesheet" href="assets/css/enhance.css">
+    <script src="assets/js/enhance.js" defer></script>
 </head>
 <body class="deck-layout">
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXX"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
     <div id="loader">
@@ -1539,15 +1547,16 @@
                 <!-- LEFT PANEL: Access System + Node Backdrop -->
                 <div class="split-left">
                     <header>
-                        <h1>AEDI | Automated Ecosystems<br>Designs Ionity</h1>
+                        <h1>Energy-Efficient Edge-AI Systems<br>for Industrial Operations</h1>
+                        <p class="hero-lede" style="margin-top:1rem; max-width:36ch; line-height:1.6; color:rgba(255,255,255,0.72); font-size:0.98rem;">Ionity engineers ultra-low-power edge hardware, on-device AI, and zero-trust AIoT &mdash; built by AEDI (Automated Ecosystems Designs Ionity) for industrial and enterprise operations.</p>
                     </header>
 
                     <div class="center-action">
-                        <div id="audio-hint">♫ System Sound Muted</div>
+                        <div id="audio-hint" role="button" tabindex="0" aria-pressed="false" title="Toggle ambient sound">Enable ambient sound</div>
                         <div class="btn-container" id="interaction-target">
                             <div class="protection-ring"></div>
                             <div class="orbit-ring"></div>
-                            <button class="enter-btn" id="enter-trigger">Access System</button>
+                            <button class="enter-btn" id="enter-trigger">Explore Solutions</button>
                         </div>
                     </div>
                 </div>
@@ -1977,7 +1986,7 @@
                     
                     // Update sound status hint
                     const hint = document.getElementById('audio-hint');
-                    if(hint) hint.textContent = '\u266B System Sound Active';
+                    if(hint){ hint.textContent = 'Ambient sound on'; hint.setAttribute('aria-pressed','true'); }
                     
                 } catch(e) {
                     console.log("Audio waiting for user gesture...");
@@ -2019,8 +2028,9 @@
             }
         };
 
-        // --- ROBUST AUDIO STARTERS ---
-        // We attach listeners to multiple events to catch the first user interaction
+        // --- AUDIO: STRICTLY OPT-IN ---
+        // Ambient sound never auto-plays (correct default for a B2B visitor).
+        // It is enabled only by explicitly activating the #audio-hint control.
         const attemptAudioStart = () => {
             if (!AudioEngine.isInitialized) {
                 AudioEngine.init();
@@ -2029,9 +2039,18 @@
             }
         };
 
-        ['click', 'keydown', 'mousemove', 'touchstart'].forEach(evt => {
-            document.addEventListener(evt, attemptAudioStart, { once: false, passive: true });
-        });
+        (function wireAudioToggle() {
+            const audioHint = document.getElementById('audio-hint');
+            if (!audioHint) return;
+            const toggle = () => attemptAudioStart();
+            audioHint.addEventListener('click', toggle);
+            audioHint.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                    e.preventDefault();
+                    toggle();
+                }
+            });
+        })();
 
         // --- PAGE RESTORATION (Back Button Fix) ---
         window.addEventListener('pageshow', (event) => {
@@ -2885,6 +2904,19 @@
     </script>
     
     <footer>
+  <!-- IONITY NETWORK (static, crawlable) -->
+  <div class="ion-net">
+    <div class="ion-net__label">The Ionity Network</div>
+    <div class="ion-net__grid">
+      <a class="ion-net__card" href="https://www.ionity.today" target="_blank" rel="noopener"><span class="d">ionity.today</span><span class="s">Global · Native-AI Ecosystems &amp; Edge Intelligence</span><span class="go">Visit</span></a>
+      <a class="ion-net__card is-primary" href="https://www.ionity.co.za" target="_blank" rel="noopener"><span class="d">ionity.co.za</span><span class="s">Ionity South Africa · Local Solutions &amp; Support</span><span class="go">Visit</span></a>
+      <a class="ion-net__card" href="https://www.ionity.world" target="_blank" rel="noopener"><span class="d">ionity.world</span><span class="s">Global Portal · Group &amp; Partner Network</span><span class="go">Visit</span></a>
+    </div>
+    <div class="ion-trust" aria-label="Compliance and standards">
+      <span>POPIA &amp; GDPR Aligned</span><span>WCAG-Minded Accessibility</span><span>CC BY-NC-SA 4.0</span><span>Made with AEDI®</span><span>Policy AED 986</span>
+    </div>
+  </div>
+
         <style>
             @keyframes footerGlow {
                 0% { text-shadow: 0 0 2px rgba(255,255,255,0.1); }
@@ -2925,8 +2957,8 @@
             <img src="assets/images/ionity-logo-edited.png" alt="Ionity Logo" class="footer-logo">
         </div>
         <div class="footer-content" style="opacity: 0.7; line-height: 1.8; color: var(--text-muted, rgba(255,255,255,0.5));">
-            <div>Ionity� (Pty) Ltd 2025-2026 | Creative Commons BY-NC-SA 4.0 | Made with AEDI� | Author: Antwerp Designs</div>
-            <div>South Africa Centurion 0157 | Policy AED 986 | License AED 900 | Ionity� IoT-Ai-DAQ-PdM-CMS-F-iT Hardware, Software Integrations, ALL RIGHTS RESERVED</div>
+            <div>Ionity® (Pty) Ltd 2025-2026 | Creative Commons BY-NC-SA 4.0 | Made with AEDI® | Author: Antwerp Designs</div>
+            <div>South Africa Centurion 0157 | Policy AED 986 | License AED 900 | Ionity® IoT-Ai-DAQ-PdM-CMS-F-iT Hardware, Software Integrations, ALL RIGHTS RESERVED</div>
             <div>
                 <a href="tel:+27646999877">+27 646 999 877</a> &nbsp;|&nbsp;
                 <a href="mailto:ai@ionity.today">ai@ionity.today</a> &nbsp;|&nbsp;

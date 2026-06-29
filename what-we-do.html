@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- IONITY consent-default (pre-tag) -->
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});</script>
     <script src="https://app.secureprivacy.ai/script/69999f793956998e8c6d4f9c.js"></script>
     <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GH52FYXR0"></script>
@@ -37,22 +39,29 @@
         })(window,document,'script','dataLayer', GTM_ID);
       }
 
-      if (localStorage.getItem('ionity_cookie_consent') === 'granted') {
-        gtag('consent', 'update', {
-          'ad_storage': 'granted',
-          'ad_user_data': 'granted',
-          'ad_personalization': 'granted',
-          'analytics_storage': 'granted'
-        });
-        loadGTM();
-      }
+      try {
+        var _ip = JSON.parse(localStorage.getItem('ionity_cookie_prefs') || 'null');
+        if (_ip) {
+          gtag('consent', 'update', {
+            'ad_storage': _ip.marketing ? 'granted' : 'denied',
+            'ad_user_data': _ip.marketing ? 'granted' : 'denied',
+            'ad_personalization': _ip.marketing ? 'granted' : 'denied',
+            'analytics_storage': _ip.analytics ? 'granted' : 'denied'
+          });
+        } else if (localStorage.getItem('ionity_cookie_consent') === 'granted') {
+          gtag('consent', 'update', {
+            'ad_storage': 'granted', 'ad_user_data': 'granted',
+            'ad_personalization': 'granted', 'analytics_storage': 'granted'
+          });
+        }
+      } catch (e) {}
     </script>
     <!-- End Google Tag Manager -->
 <meta name="theme-color" content="#FFFFFF">
 <meta name="format-detection" content="telephone=yes">
 
-<title>Ionity | What We Do � Products & Services</title>
-<meta name="description" content="Explore everything Ionity does � ultra-low power edge hardware, B2B SaaS platforms, on-device AI, zero-trust AIoT security, proximity services, data solutions, and full-stack industrial ecosystem design.">
+<title>Ionity | What We Do — Products & Services</title>
+<meta name="description" content="Explore everything Ionity does — ultra-low power edge hardware, B2B SaaS platforms, on-device AI, zero-trust AIoT security, proximity services, data solutions, and full-stack industrial ecosystem design.">
 <meta name="keywords" content="AIoT Products, Ultra-Low Power Edge Hardware, AI-Ready Systems, B2B SaaS, Cloud-Native Services, On-device AI, Zero-Trust Security, Proximity Services, RTLS, Data Solutions, Edge Computing, Resilient Hardware Prototyping, Green Hardware Engineering, Edge AI Integration, On-device Intelligence, Autonomous Systems Design, Energy-Efficient Computing, SCADA Systems, Predictive Maintenance Systems, Digital Twin Architecture, Industrial AIoT, Ionity Products, Ionity Services, South Africa">
 <meta name="author" content="Johan Wilhelm van Antwerp">
 <meta name="generator" content="AEDI Automated Ecosystems Designs Intelligence">
@@ -70,11 +79,11 @@
 
 <meta property="og:type" content="business.business">
 <meta property="og:site_name" content="Ionity | Antwerp Designs">
-<meta property="og:title" content="Ionity | What We Do � Products & Services">
+<meta property="og:title" content="Ionity | What We Do — Products & Services">
 <meta property="og:url" content="https://www.ionity.today/what-we-do.html">
 <meta property="og:image" content="https://www.ionity.today/assets/images/ionity-social-card.png">
 <meta property="og:image:alt" content="Ionity - What We Do: Products & Services">
-<meta property="og:description" content="Explore everything Ionity does � edge hardware, B2B SaaS, on-device AI, zero-trust security, proximity services, and full-stack industrial solutions.">
+<meta property="og:description" content="Explore everything Ionity does — edge hardware, B2B SaaS, on-device AI, zero-trust security, proximity services, and full-stack industrial solutions.">
 <meta property="og:locale" content="en_US">
 <meta property="business:contact_data:street_address" content="Pretoria, Gauteng">
 <meta property="business:contact_data:locality" content="Pretoria">
@@ -88,7 +97,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@AntwerpDesigns">
 <meta name="twitter:creator" content="@AntwerpDesigns">
-<meta name="twitter:title" content="Ionity | What We Do � Products & Services">
+<meta name="twitter:title" content="Ionity | What We Do — Products & Services">
 <meta name="twitter:description" content="Edge hardware, B2B SaaS, on-device AI, zero-trust security, proximity services, and full-stack industrial solutions from Ionity.">
 <meta name="twitter:image" content="https://www.ionity.today/assets/images/ionity-social-card.png">
 
@@ -1963,16 +1972,16 @@
 </style>
     <link rel="icon" type="image/png" href="assets/images/ionity-logo-edited.png">
     <link rel="manifest" href="manifest.json">
+    <!-- IONITY ENHANCE LAYER -->
+    <link rel="stylesheet" href="assets/css/enhance.css">
+    <script src="assets/js/enhance.js" defer></script>
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXX"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
     <div id="canvas-container"></div>
-    <div class="scanlines"></div>
-    <div class="vignette"></div>
+<div class="vignette"></div>
 
     <!-- Top banner: AI terms requested by user -->
     <div id="topBanner" style="position:fixed;top:78px;left:0;right:0;z-index:1005;display:flex;justify-content:center;padding:0.45rem 1rem;background:linear-gradient(90deg, rgba(2,6,10,0.65), rgba(2,6,10,0.5));backdrop-filter:blur(6px);gap:0.6rem;flex-wrap:wrap;pointer-events:auto;">
@@ -4966,6 +4975,19 @@
     </script>
 
     <footer>
+  <!-- IONITY NETWORK (static, crawlable) -->
+  <div class="ion-net">
+    <div class="ion-net__label">The Ionity Network</div>
+    <div class="ion-net__grid">
+      <a class="ion-net__card" href="https://www.ionity.today" target="_blank" rel="noopener"><span class="d">ionity.today</span><span class="s">Global · Native-AI Ecosystems &amp; Edge Intelligence</span><span class="go">Visit</span></a>
+      <a class="ion-net__card is-primary" href="https://www.ionity.co.za" target="_blank" rel="noopener"><span class="d">ionity.co.za</span><span class="s">Ionity South Africa · Local Solutions &amp; Support</span><span class="go">Visit</span></a>
+      <a class="ion-net__card" href="https://www.ionity.world" target="_blank" rel="noopener"><span class="d">ionity.world</span><span class="s">Global Portal · Group &amp; Partner Network</span><span class="go">Visit</span></a>
+    </div>
+    <div class="ion-trust" aria-label="Compliance and standards">
+      <span>POPIA &amp; GDPR Aligned</span><span>WCAG-Minded Accessibility</span><span>CC BY-NC-SA 4.0</span><span>Made with AEDI®</span><span>Policy AED 986</span>
+    </div>
+  </div>
+
         <style>
             @keyframes footerGlow {
                 0% { text-shadow: 0 0 2px rgba(255,255,255,0.1); }

@@ -1,27 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Premium Audio Context for Transitions
-    let audioCtx;
-    const playWarpSound = () => {
-        try {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(40, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.6);
-            
-            gain.gain.setValueAtTime(0, audioCtx.currentTime);
-            gain.gain.linearRampToValueAtTime(0.1, audioCtx.currentTime + 0.1);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.7);
-            
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.7);
-        } catch (e) { console.warn("Audio Context blocked."); }
-    };
+    // Page-transition whoosh intentionally removed for a professional, silent
+    // transition (handled by the premium enhance.js overlay). Kept as a no-op
+    // so any remaining call sites stay valid.
+    const playWarpSound = () => {};
 
     // Inject Loader HTML if not present
     if (!document.getElementById('warp-loader')) {
