@@ -1,0 +1,7 @@
+# Ionity / Antwerp Designs Security Policy
+# https://www.ionity.today/.well-known/security.txt
+
+Contact: mailto:johan@ionity.today
+Policy: https://www.ionity.today/license
+Hiring: https://github.com/AntwerpDesignsIonity
+<

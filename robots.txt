@@ -1,0 +1,77 @@
+# robots.txt for Ionity.today
+# Johan Wilhelm van Antwerp - Ionity (Pty) Ltd
+# Policy AED 986 Compliant | License AED 900
+
+# Default: allow all well-behaved agents
+User-agent: *
+Allow: /
+
+# Disallow sensitive or private paths
+Disallow: /assets/private/
+Disallow: /tmp/
+Disallow: /framework-configs/
+
+# Crawl-delay for respectful indexing
+Crawl-delay: 1
+
+# Sitemap location (canonical domain)
+Sitemap: https://www.ionity.today/sitemap.xml
+
+# Popular Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /assets/images/
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# AI Agents: Explicitly Welcomed (intentional)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Perplexity
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Social Media Bots
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+# See /llms.txt and /humans.txt for additional metadata

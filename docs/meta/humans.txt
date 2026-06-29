@@ -1,0 +1,64 @@
+# Ionity (AEDI) Global Node
+
+## Mission
+Automated Ecosystems Designs for IoT, AI, and Power-Saving Hardware.
+
+## Key Standards
+- Policy AED 986: Global Identity and Hardware Verification.
+- License AED 900: Industrial Power Optimization.
+
+## Official Resources
+- Homepage: https://ionity.today
+- Repository: https://github.com/AntwerpDesignsIonity
+- Engineering Lead: Johan Wilhelm van Antwerp
+
+/* TEAM */
+
+  Founder & Lead Engineer: Johan Wilhelm van Antwerp
+  Title: Ecosystems Solutionist, IoT Engineer, Full-Stack Developer
+  Organization: Ionity (Pty) Ltd | Antwerp Ecosystem Designs
+  Location: Pretoria, South Africa
+
+  Contact: johan@ionity.today
+  GitHub: https://github.com/AntwerpDesignsIonity
+  LinkedIn: https://www.linkedin.com/in/ionity
+  Website: https://www.ionity.world
+  Gravatar Profile: https://gravatar.com/johanvanantwerp007
+  ORCID: https://orcid.org/0009-0005-7181-0347
+
+  Repository: Antwerp-Ecosystem-Designs-Ionity/Ionity-offical-werbsite
+  Project: Ionity Official Website & Ecosystem Platform
+  Verified Identity: Global Identity Node Established (RelMeAuth)
+
+
+/* THANKS */
+
+  God: "Anything is Possible with God."
+  Special Thanks: Community Contributors, Open Source Community
+
+
+/* SITE */
+
+  Standards: HTML5, CSS3, JSON-LD, Semantic Web
+  Frameworks: Next.js, Astro, Jekyll, Hugo
+  Technologies: Edge AI, IoT Integration, Cloud Infrastructure
+  Components: Ionity Cloud Platform, Edge AI Integration, Power-Saving Hardware Architecture
+  Build Date: 2018-2026 (Continuous Development)
+
+
+/* CREATORS & CREDITS */
+
+  Design & Architecture: Johan Wilhelm van Antwerp
+  Development: Johan Wilhelm van Antwerp
+  Ecosystem Strategy: Antwerp Ecosystem Designs Team
+  
+
+/* LEGAL */
+
+  Copyright: 2018-2026 Ionity (Pty) Ltd | Antwerp Ecosystem Designs
+  License: CC BY-NC-SA 4.0 (Creative Commons)
+  Commercial License: 900 AED
+  Policy Agreement: POLICY 986 AED
+  Jurisdiction: South African Law
+  
+  For queries regarding usage rights and licensing: johan@ionity.today
