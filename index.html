@@ -1558,6 +1558,7 @@
                             <div class="orbit-ring"></div>
                             <button class="enter-btn" id="enter-trigger">Explore Solutions</button>
                         </div>
+                        <div id="auto-enter-note" aria-live="polite" style="font-family:'Courier New',monospace; font-size:0.68rem; letter-spacing:0.18rem; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-top:1.1rem; opacity:0; transition:opacity 0.6s ease;">Entering automatically &mdash; scroll to stay &amp; explore</div>
                     </div>
                 </div>
 
@@ -2292,20 +2293,77 @@
             mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
         });
 
-        // Click Handler (FIXED)
+        // Enter sequence — the fly-through zoom, then into the site
         const btnContainer = document.getElementById('interaction-target');
         const uiLayer = document.getElementById('ui-layer');
 
-        btnContainer.addEventListener('click', () => {
+        const enterSequence = () => {
             if(isEntering) return;
             isEntering = true;
-            
-            // Trigger specific sound + Visuals
+
+            // Trigger specific sound + Visuals (no-op unless audio was opted in)
             AudioEngine.triggerAccessSound();
-            
+
+            const enterBtn = document.getElementById('enter-trigger');
+            if (enterBtn) enterBtn.textContent = 'Entering…';
+
             uiLayer.style.opacity = '0';
             setTimeout(() => { window.location.href = TARGET_URL; }, 2800);
-        });
+        };
+
+        btnContainer.addEventListener('click', enterSequence);
+
+        // AUTO-ENTER — the zoom runs by itself shortly after landing; no click
+        // needed. Fires at most once per tab session and only for arrivals from
+        // outside the site, so "Home" navigation and the Back button never trap
+        // the visitor in a re-zoom loop. Any exploratory input cancels it and
+        // the index stays fully browsable.
+        (function autoEnter() {
+            try { if (sessionStorage.getItem('ionity_auto_entered')) return; } catch (e) {}
+            try {
+                if (document.referrer && new URL(document.referrer).origin === window.location.origin) return;
+            } catch (e) {}
+
+            const note = document.getElementById('auto-enter-note');
+            const AUTO_DELAY = 1800; // after full load: loader clears, hero breathes, then zoom
+            let timer = null;
+            let cancelled = false;
+
+            const INTENT_EVENTS = ['wheel', 'keydown', 'touchmove', 'pointerdown'];
+            const cleanup = () => {
+                INTENT_EVENTS.forEach(ev => window.removeEventListener(ev, onIntent, true));
+            };
+            const onIntent = (e) => {
+                // The enter button itself is not a cancel — it enters immediately.
+                if (e.target && e.target.closest && e.target.closest('#interaction-target')) return;
+                cancelled = true;
+                clearTimeout(timer);
+                cleanup();
+                if (note) note.style.opacity = '0';
+            };
+            INTENT_EVENTS.forEach(ev => window.addEventListener(ev, onIntent, true));
+
+            const fire = () => {
+                cleanup();
+                try { sessionStorage.setItem('ionity_auto_entered', '1'); } catch (e) {}
+                if (note) note.style.opacity = '0';
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    // Reduced motion: brief fade, no 2.8s warp
+                    isEntering = true;
+                    uiLayer.style.opacity = '0';
+                    setTimeout(() => { window.location.href = TARGET_URL; }, 450);
+                    return;
+                }
+                enterSequence();
+            };
+            const arm = () => {
+                if (cancelled) return;
+                if (note) note.style.opacity = '1';
+                timer = setTimeout(fire, AUTO_DELAY);
+            };
+            if (document.readyState === 'complete') arm();
+            else window.addEventListener('load', arm, { once: true });
+        })();
 
         // Red Button (IO Way) Click Handler — scrolls right to content
         const btnContainerRed = document.getElementById('interaction-target-red');
