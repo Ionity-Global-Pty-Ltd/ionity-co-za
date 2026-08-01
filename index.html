@@ -1,27 +1,16 @@
-﻿        <script>
-        // Animate right arrow to slide further right on click
-        document.addEventListener('DOMContentLoaded', function() {
-            var navRight = document.getElementById('nav-right');
-            if (navRight) {
-                navRight.addEventListener('mousedown', function() {
-                    navRight.style.transform = 'translateX(60px) scale(1.18)';
-                });
-                navRight.addEventListener('mouseup', function() {
-                    navRight.style.transform = '';
-                });
-                navRight.addEventListener('mouseleave', function() {
-                    navRight.style.transform = '';
-                });
-            }
-        });
-        </script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Ionity | Ai Cloud Solutions &Energy-Efficient Edge AI Systems &amp; Secure Industrial IoT | Antwerp Designs</title>
+    <!-- HTTP → HTTPS redirect (client-side fallback) -->
+    <script>if(location.protocol==='http:')location.replace('https:'+location.href.substring(5));</script>
+    <!-- Security headers (meta http-equiv) -->
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'">
+    <title>Ionity | AI Cloud Solutions &amp; Energy-Efficient Edge AI Systems &amp; Secure Industrial IoT | Antwerp Designs</title>
     <script src="https://consent.secureprivacy.ai/script/ionity-today.js" defer></script>
     
     <!-- Google Tag Manager with Consent Mode v2 | ionity.yumyum -->
@@ -69,7 +58,7 @@
     <meta name="theme-color" content="#FFFFFF">
     <meta name="format-detection" content="telephone=yes">
 
-    <meta name="description" content="Ionity creates energy-efficient edge AI systems with secure cloud integration. We design ultra-low power hardware, digital twin architectures, and zero-trust AIoT solutions for sustainable industrial automation. Precision engineering, real-time edge intelligence, and resilient hardware prototyping in South Africa.">
+    <meta name="description" content="Ionity builds energy-efficient edge AI systems and zero-trust AIoT solutions for secure industrial automation. Ultra-low power hardware, South Africa.">
     <meta name="keywords" content="AIoT, AI IoT, Edge AI Integration, On-device Intelligence, Sustainable IoT Ecosystems, Zero-Trust IoT Security, Digital Twin Architecture, Autonomous Systems Design, Green Hardware Engineering, Ultra-Low Power Edge Hardware, Energy-Efficient Computing, Cloud-to-Edge Continuity, On-device AI Orchestration, Predictive Maintenance Systems, Resilient Hardware Prototyping, Generative AI Hardware Design, Industrial IoT, Industrial AIoT, SCADA Systems, Edge Computing Solutions, Power Saving Units, Ionity, Antwerp Designs, AEDI, South Africa, Pretoria">
     <meta name="author" content="Johan Wilhelm van Antwerp | Ionity South Africa | Ionity (Pty) Ltd">
     <meta name="generator" content="AEDI Automated Ecosystems Designs Intelligence">
@@ -867,7 +856,8 @@
         }
 
         /* Red accent overrides for the right panel */
-        .split-right h1 {
+        .split-right h1,
+        .split-right .split-right-heading {
             text-shadow: 0 0 20px rgba(255, 40, 40, 0.2);
         }
 
@@ -1565,7 +1555,7 @@
                 <!-- RIGHT PANEL: IO Way (Red Choice) -->
                 <div class="split-right">
                     <header>
-                        <h1>IO // WAY | Enter The<br>Gateway System</h1>
+                        <h2 class="split-right-heading">IO // WAY | Enter The<br>Gateway System</h2>
                     </header>
 
                     <div class="center-action">
@@ -2957,6 +2947,15 @@
                 } else {
                     deck.scrollTo({ left: deck.scrollLeft + window.innerWidth, behavior: 'smooth' });
                 }
+            });
+            navRight.addEventListener('mousedown', function() {
+                navRight.style.transform = 'translateX(60px) scale(1.18)';
+            });
+            navRight.addEventListener('mouseup', function() {
+                navRight.style.transform = '';
+            });
+            navRight.addEventListener('mouseleave', function() {
+                navRight.style.transform = '';
             });
         }
     </script>
