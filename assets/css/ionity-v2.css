@@ -1,0 +1,366 @@
+/* Ionity v2 Simplified UI, 3-Tab Nav, Services Grid, WhatsApp & AEDi Assistant */
+:root {
+  --ion-bg: #050811;
+  --ion-surface: rgba(12, 18, 34, 0.86);
+  --ion-border: rgba(0, 210, 255, 0.22);
+  --ion-cyan: #00d2ff;
+  --ion-blue: #3366ff;
+  --ion-green: #25d366;
+  --ion-text: #f3f7ff;
+  --ion-muted: rgba(230, 240, 255, 0.72);
+}
+
+/* Simplified 3-Tab Top Navigation */
+nav#mainNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 5vw;
+  background: rgba(5, 8, 17, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0, 210, 255, 0.16);
+}
+
+nav#mainNav .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.18rem;
+  font-size: 0.95rem;
+}
+
+nav#mainNav .nav-logo {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+nav#mainNav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+nav#mainNav .nav-links a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14rem;
+  text-transform: uppercase;
+  padding: 0.45rem 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+nav#mainNav .nav-links a:hover,
+nav#mainNav .nav-links a.active {
+  color: var(--ion-cyan);
+  border-bottom-color: var(--ion-cyan);
+}
+
+/* Floating Action Stack (WhatsApp + AEDi AI) */
+.ion-fab-stack {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9990;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.ion-whatsapp-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ion-whatsapp-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.5);
+  color: #ffffff;
+}
+
+.ion-aedi-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 210, 255, 0.5);
+  background: linear-gradient(135deg, #0b1630, #062847);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 10px 28px rgba(0, 210, 255, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ion-aedi-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 210, 255, 0.45);
+}
+
+.ion-aedi-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ion-cyan);
+  box-shadow: 0 0 10px var(--ion-cyan);
+  animation: ionPulse 2s infinite;
+}
+
+@keyframes ionPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* AEDi Chat Panel */
+.ion-aedi-panel {
+  position: fixed;
+  right: 22px;
+  bottom: 138px;
+  width: min(390px, calc(100vw - 32px));
+  max-height: min(560px, calc(100vh - 170px));
+  z-index: 9995;
+  display: none;
+  flex-direction: column;
+  background: rgba(7, 12, 24, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 210, 255, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ion-text);
+}
+
+.ion-aedi-panel.open {
+  display: flex;
+}
+
+.ion-aedi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(90deg, rgba(0, 210, 255, 0.14), rgba(51, 102, 255, 0.14));
+  border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+}
+
+.ion-aedi-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ion-aedi-title strong {
+  display: block;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.ion-aedi-title span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ion-cyan);
+}
+
+.ion-aedi-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.ion-aedi-close:hover {
+  color: #fff;
+}
+
+.ion-aedi-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ion-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.ion-msg.bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 210, 255, 0.18);
+  color: #eef5ff;
+}
+
+.ion-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #0099cc, #2655d6);
+  color: #ffffff;
+}
+
+.ion-aedi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px 4px;
+}
+
+.ion-chip {
+  background: rgba(0, 210, 255, 0.1);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  color: var(--ion-cyan);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ion-chip:hover {
+  background: rgba(0, 210, 255, 0.22);
+}
+
+.ion-aedi-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.ion-aedi-form input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: #fff;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.ion-aedi-form input:focus {
+  border-color: var(--ion-cyan);
+}
+
+.ion-aedi-form button {
+  background: var(--ion-cyan);
+  color: #030712;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+/* Core Services Grid */
+.ion-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.ion-service-card {
+  background: var(--ion-surface);
+  border: 1px solid var(--ion-border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ion-service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ion-cyan);
+  box-shadow: 0 14px 34px rgba(0, 210, 255, 0.12);
+}
+
+.ion-service-num {
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--ion-cyan);
+  text-transform: uppercase;
+}
+
+.ion-service-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.ion-service-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ion-muted);
+  flex: 1;
+}
+
+.ion-service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ion-service-tag {
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(0, 210, 255, 0.08);
+  border: 1px solid rgba(0, 210, 255, 0.2);
+  color: #bfefff;
+}
+
+@media (max-width: 768px) {
+  nav#mainNav .nav-links {
+    gap: 1.1rem;
+  }
+  nav#mainNav .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.08rem;
+  }
+}
